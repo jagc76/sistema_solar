@@ -1,6 +1,7 @@
 import pygame
 import math
 import sys
+import asyncio # Importamos asyncio para futuras mejoras de rendimiento con tareas asíncronas
 
 # --- 1. DICCIONARIO DE DATOS (Agrégalo aquí) ---
 DATOS_PLANETAS = {
@@ -103,7 +104,7 @@ def mostrar_panel_info(pantalla, fuente, planeta):
     desc_img = desc_fuente.render(planeta.datos['desc'], True, (150, 255, 150))
     pantalla.blit(desc_img, (x + 20, y + 140))
     
-def main():
+async def main(): # Convertimos main a una función asíncrona para futuras mejoras
     pygame.init()
     ANCHO, ALTO = 900, 900
     pantalla = pygame.display.set_mode((ANCHO, ALTO))
@@ -159,6 +160,8 @@ def main():
 
         pygame.display.flip()
         reloj.tick(60)
+        await asyncio.sleep(0) # 3. agregamos un pequeño descanso para permitir otras tareas asíncronas en el futuro
+
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main()) # Ejecutamos main como una función asíncrona para futuras mejoras de rendimiento con tareas asíncronas
